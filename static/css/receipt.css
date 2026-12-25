@@ -1,0 +1,130 @@
+/* General Body Styles */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f7e6f2; /* Light pink background */
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        /* Receipt Container */
+        .receipt-container {
+            width: 90%;
+            max-width: 800px;
+            padding: 20px;
+            background-color: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            animation: fadeIn 1s ease-out;
+        }
+
+        /* Header */
+        .receipt-header {
+            text-align: center;
+            border-bottom: 2px solid #f2c1d1; /* Light pink border */
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+
+        .receipt-header h1 {
+            margin: 0;
+            color: #ff66b2; /* Pink color for the title */
+            font-size: 28px;
+        }
+
+        .receipt-header p {
+            color: #999;
+            font-size: 16px;
+        }
+
+        /* Section Titles */
+        h2 {
+            color: #ff66b2;
+            font-size: 22px;
+            margin-bottom: 10px;
+        }
+
+        /* Store Info Section */
+        .store-info, .order-info, .items, .total {
+            margin-bottom: 20px;
+        }
+
+        /* Table Styles */
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        table th, table td {
+            border: 1px solid #f2c1d1; /* Light pink borders */
+            padding: 12px;
+            text-align: left;
+        }
+
+        table th {
+            background-color: #ffe6f2; /* Light pink background for headers */
+        }
+
+        /* Footer */
+        .receipt-footer {
+            text-align: center;
+            border-top: 2px solid #f2c1d1;
+            padding-top: 10px;
+            margin-top: 20px;
+        }
+
+        .receipt-footer p {
+            margin: 5px 0;
+            color: #999;
+        }
+
+        /* Button Styles */
+        .button-container {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .btn {
+            font-size: 16px;
+            color: #fff;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            margin: 10px;
+            transition: all 0.3s ease-in-out;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-primary {
+            background-color: #ff66b2;
+        }
+
+        .btn-primary:hover {
+            background-color: #ff3385; /* Darker pink on hover */
+            transform: scale(1.05);
+        }
+
+        .btn-secondary {
+            background-color: #ff80b3;
+        }
+
+        .btn-secondary:hover {
+            background-color: #ff4d94;
+            transform: scale(1.05);
+        }
+
+        /* Animation */
+        @keyframes fadeIn {
+            0% {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }

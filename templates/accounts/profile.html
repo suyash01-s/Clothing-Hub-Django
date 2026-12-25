@@ -1,0 +1,46 @@
+{% extends "base.html" %}{% load static %}
+{% block title %}User Profile{% endblock %}
+{% block css %}<link rel="stylesheet" href="{% static 'css/profile.css' %}">{% endblock %}
+{% block body %}
+<header>
+  <nav>
+    <ul>
+      <li><a href="{% url 'home' %}">Home</a></li>
+      <li><a href="{% url 'men' %}">Men</a></li>
+      <li><a href="{% url 'women' %}">Women</a></li>
+      <li><a href="{% url 'contact' %}">Contact</a></li>
+      <li><a href="{% url 'cart' %}">Cart</a></li>
+      <li><a href="{% url 'profile' %}">Profile</a></li>
+    </ul>
+  </nav>
+</header>
+<main>
+  <section class="profile">
+    <div class="profile-header">
+      <img src="{% static 'images/Home/th.jpg' %}" alt="Profile Picture" class="profile-picture">
+      <div class="profile-info">
+        <h2>{{ user.first_name|default:user.username }}</h2>
+        <p>Email: {{ user.email }}</p>
+        <p>Member since: {{ user.date_joined|date:"F Y" }}</p>
+        <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="btn">Logout</button></form>
+      </div>
+    </div>
+    <div class="favorites">
+      <h3>Your Items</h3>
+      <ul>
+        {% for order in orders %}{% for item in order.items.all %}
+        <li>{{ item.name }} - ₹{{ item.price }} <span class="status">Status: {{ order.status }}</span></li>
+        {% endfor %}{% empty %}<li>No items yet.</li>{% endfor %}
+      </ul>
+    </div>
+    <div class="recent-orders">
+      <h3>Recent Orders</h3>
+      <ul>
+        {% for order in orders %}
+        <li><a href="{% url 'receipt' order.pk %}">Order {{ order.pk }} - Date: {{ order.created|date:"Y-m-d" }} - Status: {{ order.status }}</a></li>
+        {% empty %}<li>No orders yet.</li>{% endfor %}
+      </ul>
+    </div>
+  </section>
+</main>
+{% endblock %}

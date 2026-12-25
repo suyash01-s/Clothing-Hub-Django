@@ -1,0 +1,37 @@
+{% extends "base.html" %}{% load static %}
+{% block title %}Manage Products{% endblock %}
+{% block css %}<link rel="stylesheet" href="{% static 'css/products.css' %}">{% endblock %}
+{% block body %}
+<div class="container">
+  <header><h1>Manage Products</h1><p><a href="{% url 'dashboard' %}">&#9664; Dashboard</a></p></header>
+  <section class="product-form">
+    <h2>Add New Product</h2>
+    {{ form.errors }}
+    <form method="post">
+      {% csrf_token %}
+      <label for="name">Product Name:</label><input type="text" id="name" name="name" required>
+      <label for="price">Product Price:</label><input type="number" min="1" id="price" name="price" required>
+      <label for="category">Category:</label>
+      <select id="category" name="category" required><option value="men">Men's Clothing</option><option value="women">Women's Clothing</option></select>
+      <label for="quantity">Quantity:</label><input type="number" min="0" id="quantity" name="quantity" required>
+      <label for="image">Image URL:</label><input type="url" id="image" name="image" required>
+      <button type="submit">Add Product</button>
+    </form>
+  </section>
+  <section class="product-list">
+    <h2>Current Products</h2>
+    <table>
+      <thead><tr><th>Product Name</th><th>Price</th><th>Category</th><th>Quantity</th><th>Image</th><th>Action</th></tr></thead>
+      <tbody>
+        {% for p in products %}
+        <tr>
+          <td>{{ p.name }}</td><td>{{ p.price }}/-</td><td>{{ p.get_category_display }}</td><td>{{ p.quantity }}</td>
+          <td><img src="{{ p.image_url }}" alt="{{ p.name }}"></td>
+          <td><form method="post" action="{% url 'product_delete' p.pk %}" onsubmit="return confirm('Remove this product?')">{% csrf_token %}<button class="delete-btn">Remove</button></form></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </section>
+</div>
+{% endblock %}

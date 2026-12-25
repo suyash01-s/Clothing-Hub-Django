@@ -1,0 +1,153 @@
+/* Global Styles */
+body {
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    background-color: #fff;
+    color: #333;
+    margin: 0;
+    padding: 0;
+    transition: all 0.3s ease-in-out;
+}
+
+
+
+/* Product Count */
+#product-count {
+    font-size: 18px;
+    font-weight: 600;
+    color: #ff66b2;
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+/* Product List */
+.product-list {
+    margin-top: 20px;
+    padding: 0 20px;
+}
+
+.product-list h2 {
+    text-align: center;
+    font-size: 32px;
+    color: #ff66b2;
+    margin-bottom: 20px;
+    font-family: 'Lucida Sans', sans-serif;
+    animation: fadeIn 1s ease;
+}
+
+.product-list table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+.product-list table th, .product-list table td {
+    padding: 15px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+    font-size: 16px;
+    color: #333;
+    transition: transform 0.2s ease-in-out;
+}
+
+.product-list table th {
+    background-color: #ff66b2;
+    color: white;
+    font-size: 18px;
+}
+
+.product-list table td {
+    font-size: 16px;
+    color: #555;
+}
+
+.product-list table img {
+    width: 50px;
+    height: auto;
+    border-radius: 5px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+}
+
+.product-list table .delete-btn {
+    padding: 8px 15px;
+    font-size: 14px;
+    color: white;
+    background-color: #ff3399;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.2s;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.product-list table .delete-btn:hover {
+    background-color: #e60073;
+    transform: scale(1.1);
+}
+
+.product-list table .delete-btn:focus {
+    outline: none;
+}
+
+.button-container {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.btn {
+    font-size: 16px;
+    color: #fff;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    margin: 10px;
+    transition: background-color 0.3s, transform 0.2s;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.btn-primary {
+    background-color: #ff66b2;
+}
+
+.btn-primary:hover {
+    background-color: #ff3399;
+    transform: scale(1.1);
+}
+
+/* Fade In Animation */
+@keyframes fadeIn {
+    0% { opacity: 0; }
+    100% { opacity: 1; }
+}
+
+/* Show More / Show Less Button */
+.show-more-btn {
+    background-color: #ff66b2;
+    padding: 10px 20px;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+.show-more-btn:hover {
+    background-color: #ff3399;
+    transform: scale(1.1);
+}
+
+.hidden-products {
+    display: none;
+}
+
+/* Smooth Removal Animation */
+.removal {
+    animation: removeItem 0.5s ease-out forwards;
+}
+
+@keyframes removeItem {
+    0% { opacity: 1; transform: translateX(0); }
+    100% { opacity: 0; transform: translateX(100%); }
+}

@@ -1,0 +1,29 @@
+{% extends "base.html" %}{% load static %}
+{% block title %}ClothHub | Fresh Fashion{% endblock %}
+{% block css %}<link rel="stylesheet" href="{% static 'css/shopping.css' %}"><link rel="stylesheet" href="{% static 'css/nav.css' %}">{% endblock %}
+{% block body %}
+{% include "partials/nav.html" %}
+<section class="hero">
+  <div class="container">
+    <h1>Style that feels effortless.</h1>
+    <p>Discover clean, modern outfits for everyday comfort and weekend plans.</p>
+    <a class="btn" href="{% url 'men' %}">Shop now</a>
+  </div>
+</section>
+<section class="products">
+  <div class="container">
+    <h2 class="section-title">Featured picks</h2>
+    <div class="product-grid">
+      {% for p in products %}
+      <div class="product">
+        <a href="{% url 'product_detail' p.pk %}"><img src="{{ p.image_url }}" alt="{{ p.name }}"></a>
+        <h3>{{ p.name }}</h3>
+        <h2>₹{{ p.price }}/-</h2>
+        <form method="post" action="{% url 'cart_add' p.pk %}">{% csrf_token %}<button class="btn">Add to Cart</button></form>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% include "partials/footer.html" %}
+{% endblock %}

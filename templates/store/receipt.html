@@ -1,0 +1,52 @@
+{% extends "base.html" %}{% load static %}
+{% block title %}Payment Receipt{% endblock %}
+{% block css %}<link rel="stylesheet" href="{% static 'css/receipt.css' %}"><style>body{height:auto;min-height:100vh;padding:20px 0}</style>{% endblock %}
+{% block body %}
+<div class="receipt-container">
+  <header class="receipt-header"><h1>Receipt</h1><p>Thank you for shopping with us!</p></header>
+  <section class="store-info">
+    <h2>Shop Information</h2>
+    <p><strong>Store Name:</strong> Fashion</p>
+    <p><strong>Address:</strong> Saat Rasta</p>
+    <p><strong>Phone:</strong> 7843050773</p>
+    <p><strong>Email:</strong> fashion@gmail.com</p>
+  </section>
+  <section class="order-info">
+    <h2>Order Summary</h2>
+    <p><strong>Order Number:</strong> {{ order.pk }}</p>
+    <p><strong>Date:</strong> {{ order.created|date:"F j, Y" }}</p>
+    <p><strong>Ship to:</strong> {{ order.full_name }}, {{ order.address }}, {{ order.city }} - {{ order.zip_code }}</p>
+    <p><strong>Status:</strong> {{ order.status }}</p>
+  </section>
+  <section class="items">
+    <h2>Items Purchased</h2>
+    <table class="table">
+      <thead><tr><th>Item</th><th>Quantity</th><th>Price</th><th>Total</th></tr></thead>
+      <tbody>
+        {% for item in order.items.all %}
+        <tr><td>{{ item.name }}{% if item.size %} ({{ item.size }}){% endif %}</td><td>{{ item.quantity }}</td><td>&#8377;{{ item.price }}/-</td><td>&#8377;{{ item.total }}/-</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </section>
+  <section class="total">
+    <h2>Total Amount</h2>
+    <p><strong>Subtotal:</strong> {{ order.subtotal }}/-</p>
+    <p><strong>Tax (8%):</strong> {{ order.tax }}/-</p>
+    <p><strong>Total:</strong> {{ order.total }}/-</p>
+  </section>
+  <div class="button-container">
+    {% if order.status == "Awaiting payment" %}
+    <form method="post">
+      {% csrf_token %}
+      <a class="btn btn-primary" href="{% url 'payment' order.pk %}">Online Payment</a>
+      <button class="btn btn-secondary">Cash on Delivery</button>
+    </form>
+    {% else %}<a class="btn btn-primary" href="{% url 'home' %}">Return to Home</a>{% endif %}
+  </div>
+  <footer class="receipt-footer">
+    <p>If you have any questions, please contact us at support@fashion.com</p>
+    <p>We hope you enjoy your purchase!</p>
+  </footer>
+</div>
+{% endblock %}

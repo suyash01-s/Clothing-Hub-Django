@@ -1,0 +1,154 @@
+/* General Reset */
+        body, h1, h2, label, input, button {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Body Styling */
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(45deg, #ff80ab, #ff66b2, #ff4081); /* Beautiful pink gradient */
+            color: #fff;
+            line-height: 1.6;
+            margin: 0;
+            padding-bottom: 50px; /* Space for the fixed footer */
+            transition: background-color 0.3s ease-in-out;
+        }
+
+        /* Header Styling */
+        header {
+            background: #ff4081; /* Pink background */
+            color: white;
+            padding: 15px 30px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 999;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            transition: transform 0.3s ease-out;
+        }
+
+        .back-button {
+            background-color: #ff66b2;
+            color: white;
+            font-size: 14px;
+            border: none;
+            border-radius: 25px;
+            padding: 8px 20px;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            text-decoration: none;
+            display: inline-block;
+            position: absolute;
+            top: 15px;
+            left: 20px;
+        }
+
+        .back-button:hover {
+            background-color: #ff3385;
+            transform: scale(1.1);
+        }
+
+        .back-button:focus {
+            outline: none;
+        }
+
+        .title {
+            margin: 0;
+            font-size: 24px;
+        }
+
+        /* Main Content Styling */
+        main {
+            margin-top: 70px; /* To avoid content being hidden under the header */
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 1.5rem;
+            background: rgba(255, 255, 255, 0.9); /* Slightly transparent white background */
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease-out;
+        }
+
+        main:hover {
+            transform: scale(1.02);
+        }
+
+        .shipping-form h2 {
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+            color: #333;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        label {
+            display: block;
+            margin: 0.5rem 0 0.25rem;
+            font-weight: bold;
+            color: #555;
+        }
+
+        input[type="text"],
+        input[type="tel"],
+        input[type="email"],
+        input[type="radio"] {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 1.5rem;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        input[type="radio"] {
+            width: auto;
+            margin-right: 10px;
+        }
+
+        input[type="text"]:focus,
+        input[type="tel"]:focus,
+        input[type="email"]:focus,
+        input[type="radio"]:focus {
+            border-color: #ff66b2;
+            outline: none;
+        }
+
+        button {
+            background-color: #ff66b2; /* Pink */
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 30px;
+            font-size: 1rem;
+            cursor: pointer;
+            width: 100%;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        button:hover {
+            background-color: #ff3385;
+            transform: scale(1.05);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Footer Styling */
+        footer {
+            background-color: #333;
+            color: white;
+            text-align: center;
+            padding: 1.5rem;
+            position: fixed;
+            width: 100%;
+            bottom: 0;
+            font-size: 0.9rem;
+            box-shadow: 0 -4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        footer p {
+            margin: 0;
+        }

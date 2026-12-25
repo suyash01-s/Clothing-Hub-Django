@@ -1,0 +1,14 @@
+<footer class="footer">
+  <div class="footer-content">
+    <div class="footer-links">
+      <a href="{% url 'contact' %}">About Us</a>
+      <a href="{% url 'contact' %}">Services</a>
+      <a href="{% url 'contact' %}">Contact</a>
+    </div>
+    <div class="footer-info">
+      <p>© {% now "Y" %} ClothHub. All rights reserved.</p>
+      {% if show_city %}<p>Solapur, Maharashtra</p>{% endif %}
+      <p>Email: <a href="mailto:shopping@gmail.com">shopping@gmail.com</a></p>
+    </div>
+  </div>
+</footer>

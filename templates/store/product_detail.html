@@ -1,0 +1,54 @@
+{% extends "base.html" %}{% load static %}
+{% block title %}{{ product.name }} | ClothHub{% endblock %}
+{% block css %}<link rel="stylesheet" href="{% static 'css/detail.css' %}">{% endblock %}
+{% block body %}
+<header id="header">
+  <a href="{% url 'home' %}"><img src="{% static 'images/Home/logo.png' %}" class="logo" alt="ClothHub"></a>
+  <nav>
+    <ul class="nav">
+      <li><a href="{% url 'home' %}">Home</a></li>
+      <li><a href="{% url 'men' %}">Men</a></li>
+      <li><a href="{% url 'women' %}">Women</a></li>
+      <li><a href="{% url 'contact' %}">Contact</a></li>
+      <li><a href="{% url 'cart' %}">Cart</a></li>
+      <li><a href="{% url 'profile' %}">Profile</a></li>
+    </ul>
+  </nav>
+</header>
+<section id="prodetails">
+  <div class="single-pro-image">
+    <img src="{{ product.image_url }}" id="mainImage" alt="{{ product.name }}">
+    <div class="small-img-group">
+      {% for t in thumbs %}<div class="small-img-col"><img src="{{ t.image_url }}" alt="{{ t.name }}" onclick="document.getElementById('mainImage').src = this.src"></div>{% endfor %}
+    </div>
+  </div>
+  <div class="single-pro-details">
+    <h3>{{ product.get_category_display }}</h3>
+    <h2>{{ product.name }}</h2>
+    <h2 id="price">₹{{ product.price }}/-</h2>
+    <form method="post" action="{% url 'cart_add' product.pk %}">
+      {% csrf_token %}
+      <select name="size" required>
+        <option value="">Select Size</option>
+        <option value="S">Small</option><option value="M">Medium</option><option value="L">Large</option>
+        <option value="XL">XL</option><option value="XXL">XXL</option>
+      </select><br>
+      <label for="quantity">Quantity:</label><br>
+      <input type="number" id="quantity" name="quantity" min="1" max="10" value="1"
+             oninput="document.getElementById('price').textContent = '₹' + {{ product.price }} * this.value + '/-'">
+      <button>Add to Cart</button>
+    </form>
+  </div>
+</section>
+<section class="product-grid">
+  {% for p in related %}
+  <div class="product-card">
+    <a href="{% url 'product_detail' p.pk %}"><img src="{{ p.image_url }}" alt="{{ p.name }}"></a>
+    <h2>{{ p.name }}</h2>
+    <p>₹{{ p.price }}/-</p>
+    <form method="post" action="{% url 'cart_add' p.pk %}">{% csrf_token %}<button>Add to Cart</button></form>
+  </div>
+  {% endfor %}
+</section>
+<footer><p>&copy; {% now "Y" %} ClothHub. All rights reserved.</p></footer>
+{% endblock %}

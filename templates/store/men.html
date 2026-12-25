@@ -1,0 +1,21 @@
+{% extends "base.html" %}{% load static %}
+{% block title %}ClothHub | Men{% endblock %}
+{% block css %}<link rel="stylesheet" href="{% static 'css/men.css' %}"><link rel="stylesheet" href="{% static 'css/nav.css' %}">{% endblock %}
+{% block body %}
+{% include "partials/nav.html" %}
+<header>
+  <h1 class="h">Men's Essentials</h1>
+  <p class="h-sub">Simple layers, sharp looks, everyday comfort.</p>
+</header>
+<main>
+  {% for p in products %}
+  <div class="product">
+    <a href="{% url 'product_detail' p.pk %}"><img src="{{ p.image_url }}" alt="{{ p.name }}"></a>
+    <h3>{{ p.name }}</h3>
+    <h2>₹{{ p.price }}/-</h2>
+    <form method="post" action="{% url 'cart_add' p.pk %}">{% csrf_token %}<button class="btn">Add to Cart</button></form>
+  </div>
+  {% endfor %}
+</main>
+{% include "partials/footer.html" %}
+{% endblock %}

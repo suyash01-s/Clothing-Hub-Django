@@ -1,0 +1,19 @@
+{% extends "base.html" %}{% load static %}
+{% block title %}Supplier Information Form{% endblock %}
+{% block css %}<link rel="stylesheet" href="{% static 'css/supplier.css' %}"><style>body{height:auto;min-height:100vh;overflow:auto;padding:20px 0}</style>{% endblock %}
+{% block body %}
+<div class="form-container">
+  <h1>Supplier Information Form</h1>
+  {{ form.errors }}
+  <form method="post">
+    {% csrf_token %}
+    <div class="form-group"><label for="supplier_name">Supplier Name</label><input type="text" id="supplier_name" name="supplier_name" placeholder="Enter Supplier Name" required></div>
+    <div class="form-group"><label for="contact_person">Contact Person</label><input type="text" id="contact_person" name="contact_person" placeholder="Enter Contact Person's Name" required></div>
+    <div class="form-group"><label for="email">Email Address</label><input type="email" id="email" name="email" placeholder="Enter Supplier's Email" required></div>
+    <div class="form-group"><label for="phone">Phone Number</label><input type="tel" id="phone" name="phone" placeholder="Enter Supplier's Phone Number" required></div>
+    <div class="form-group"><label for="product_name">Product Name</label><textarea id="product_name" name="product_name" rows="4" placeholder="Enter Product Name" required></textarea></div>
+    <div class="form-group"><label for="product_quantity">Product Quantity</label><input type="number" min="1" id="product_quantity" name="product_quantity" placeholder="Enter Product Quantity" required></div>
+    <button type="submit" class="submit-btn">Submit</button>
+  </form>
+</div>
+{% endblock %}

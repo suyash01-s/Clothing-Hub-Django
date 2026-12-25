@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% load static %}
+{% block title %}Admin Login Page{% endblock %}
+{% block css %}<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet"><link rel="stylesheet" href="{% static 'css/panel_login.css' %}">{% endblock %}
+{% block body %}
+<div class="login-container">
+  <h1>Admin Login</h1>
+  <form method="post" class="login-form">
+    {% csrf_token %}
+    <div class="input-container"><input type="text" name="username" placeholder="Username" required></div>
+    <div class="input-container"><input type="password" name="password" placeholder="Password" required></div>
+    {% if error %}<div class="error-message" style="display:block"><p>Invalid username or password. Please try again.</p></div>{% endif %}
+    <button type="submit">Login</button>
+  </form>
+</div>
+{% endblock %}

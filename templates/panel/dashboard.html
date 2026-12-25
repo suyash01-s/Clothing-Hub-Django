@@ -1,0 +1,22 @@
+{% extends "panel/base.html" %}
+{% block title %}Admin Dashboard{% endblock %}
+{% block content %}
+<header class="top-bar"><h2>Dashboard</h2><div class="user-info"><span>{{ user.username }}</span></div></header>
+<section class="overview">
+  <div class="card"><h3>Total Orders</h3><p>{{ stats.orders }}</p></div>
+  <div class="card"><h3>Total Sales</h3><p>{{ stats.sales }}</p></div>
+  <div class="card"><h3>Customers</h3><p>{{ stats.customers }}</p></div>
+  <div class="card"><h3>Pending Orders</h3><p>{{ stats.pending }}</p></div>
+</section>
+<section class="latest-orders">
+  <h3>Latest Orders</h3>
+  <table>
+    <thead><tr><th>Order ID</th><th>Customer</th><th>Date</th><th>Qty</th><th>Status</th><th>Amount</th></tr></thead>
+    <tbody>
+      {% for o in orders %}
+      <tr><td>{{ o.pk }}</td><td>{{ o.full_name }}</td><td>{{ o.created|date:"Y-m-d" }}</td><td>{{ o.item_count }}</td><td>{{ o.status }}</td><td>{{ o.total }}/-</td></tr>
+      {% empty %}<tr><td colspan="6">No orders yet.</td></tr>{% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}

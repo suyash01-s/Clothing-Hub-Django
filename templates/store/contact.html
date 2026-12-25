@@ -1,0 +1,49 @@
+{% extends "base.html" %}{% load static %}
+{% block title %}Contact Us{% endblock %}
+{% block css %}<link rel="stylesheet" href="{% static 'css/nav.css' %}"><link rel="stylesheet" href="{% static 'css/contact.css' %}">{% endblock %}
+{% block body %}
+{% include "partials/nav.html" %}
+<div class="contact-container" id="contact">
+  <div class="contact-header">
+    <h1>Contact Us</h1>
+    <p>We'd love to hear from you! Fill out the form below or get in touch using our contact details.</p>
+  </div>
+  <div class="contact-content">
+    <div class="contact-info">
+      <h2>Our Contact Information</h2>
+      <p><strong>Address:</strong> Solapur Airport Opp</p>
+      <p><strong>Phone:</strong> 8788406756</p>
+      <p><strong>Email:</strong> fashion@gmail.com</p>
+      <p><strong>Pin Code:</strong> 413224</p>
+    </div>
+    <div class="contact-form">
+      <h2>Send Us a Message</h2>
+      {{ form.errors }}
+      <form method="post">
+        {% csrf_token %}
+        <label for="name">Name:</label><input type="text" id="name" name="name" required>
+        <label for="email">Email:</label><input type="email" id="email" name="email" required>
+        <label for="message">Message:</label><textarea id="message" name="message" rows="6" required></textarea>
+        <button type="submit">Send Message</button>
+      </form>
+    </div>
+  </div>
+</div>
+<footer class="footer">
+  <div class="footer-content">
+    <div class="footer-links">
+      <a href="#contact">About Us</a><a href="#contact">Services</a><a href="#contact">Contact</a><a href="#contact">Privacy Policy</a>
+    </div>
+    <div class="footer-info">
+      <p>&copy; {% now "Y" %} ShopStyle. All rights reserved.</p>
+      <p>Clothing Hub</p>
+      <p>Email: <a href="mailto:shopping@gmail.com">shopping@gmail.com</a></p>
+    </div>
+  </div>
+</footer>
+<div id="backToTop" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })">↑</div>
+<script>
+  window.onscroll = () => document.getElementById('backToTop').style.display =
+    document.documentElement.scrollTop > 100 ? 'block' : 'none';
+</script>
+{% endblock %}

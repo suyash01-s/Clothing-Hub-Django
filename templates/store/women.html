@@ -1,0 +1,23 @@
+{% extends "base.html" %}{% load static %}
+{% block title %}ClothHub | Women{% endblock %}
+{% block css %}<link rel="stylesheet" href="{% static 'css/nav.css' %}"><link rel="stylesheet" href="{% static 'css/women.css' %}">{% endblock %}
+{% block body %}
+{% include "partials/nav.html" %}
+<header>
+  <h1 class="h">Women's Collection</h1>
+  <p class="h-sub">A soft blend of comfort, colour, and confidence.</p>
+</header>
+<main>
+  <section class="product-grid">
+    {% for p in products %}
+    <div class="product-card">
+      <a href="{% url 'product_detail' p.pk %}"><img src="{{ p.image_url }}" alt="{{ p.name }}"></a>
+      <h2>{{ p.name }}</h2>
+      <p>₹{{ p.price }}/-</p>
+      <form method="post" action="{% url 'cart_add' p.pk %}">{% csrf_token %}<button class="btn">Add to Cart</button></form>
+    </div>
+    {% endfor %}
+  </section>
+</main>
+{% include "partials/footer.html" with show_city=True %}
+{% endblock %}
